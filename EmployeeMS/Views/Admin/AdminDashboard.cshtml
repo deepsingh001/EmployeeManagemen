@@ -1,0 +1,298 @@
+﻿@model List<EmployeeMS.Models.Ragistration>
+
+@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #table{
+        width:110%;
+    }
+</style>
+
+
+<div class="container mt-4">
+    <div class="card shadow-sm" id="table">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Admin Dashboard</h3>
+            <a class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#add-btn-modal" id="add-btn">Add Employee</a>
+        </div>
+        <div class="card-body">
+            <h5 class="mb-4">Registered Users</h5>
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr class="">
+                                <th>Full Name</th>
+                                <th>Phone Number</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Email</th>
+                                <th>Designation</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th style="min-width: 180px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@user.FullName</td>
+                                    <td>@user.PhoneNumber</td>
+                                    <td>@user.Age</td>
+                                    <td>@user.Gender</td>
+                                    <td>@user.Email</td>
+                                    <td>@user.Designation</td>
+                                    <td>@user.Address</td>
+
+
+                                    <td>
+                                        <select class="form-select form-select-sm w-auto d-inline" onchange="updateStatus(@user.Id, this)">
+                                            <option value="0" @(user.status == 0 ? "selected" : "")>Pending</option>
+                                            <option value="1" @(user.status == 1 ? "selected" : "")>Approved</option>
+                                            <option value="2" @(user.status == 2 ? "selected" : "")>Suspended</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <a class="btn btn-outline-danger softDeleteBtn" data-id="@user.Id">Delete</a>
+
+                                        <a class="btn btn-outline-primary UpdateEmpBtn" data-id="@user.Id">Update</a>
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">No users registered yet.</div>
+            }
+        </div>
+    </div>
+</div>
+
+@*modal*@
+<!-- Bootstrap CSS (Make sure this is included) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Modal -->
+<div class="modal fade" id="add-btn-modal" tabindex="-1" aria-labelledby="addEmployeeLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="addEmployeeLabel">Add Employee</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="InsertRegister" class="row g-3">
+
+                    <!-- Full Name -->
+                    <div class="col-md-6">
+                        <label for="FullName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="FullName" name="FullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="col-md-6">
+                        <label for="PhoneNumber" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="PhoneNumber" name="PhoneNumber" placeholder="Enter phone number" required>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="col-md-6">
+                        <label for="Age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="Age" name="Age" placeholder="Enter age" required>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-md-6">
+                        <label for="Gender" class="form-label">Gender</label>
+                        <select class="form-select" id="Gender" name="Gender" required>
+                            <option value="">--Select Gender--</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                        <label for="Email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="Email" name="Email" placeholder="Enter your email" required>
+                    </div>
+
+                    <!-- Designation -->
+                    <div class="col-md-6">
+                        <label for="Designation" class="form-label">Designation</label>
+                        <select class="form-select" id="Designation" name="Designation" required>
+                            <option value="">-- Select Designation --</option>
+                            <option value="Developer">Developer</option>
+                            <option value="Designer">Designer</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Tester">Tester</option>
+                        </select>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-12">
+                        <label for="Address" class="form-label">Address</label>
+                        <input type="text" class="form-control" id="Address" name="Address" placeholder="Enter your address" required>
+                    </div>
+
+                    <!-- Register Button -->
+                    <div class="col-12 text-end mt-3">
+                        <button type="submit" class="btn btn-success">Add</button>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS (Required) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+<!-- jQuery -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- Add to your layout or view -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    function updateStatus(userId, selectElement) {
+        const newStatus = parseInt(selectElement.value);
+        const statusMap = { 0: "Pending", 1: "Approved", 2: "Suspended" };
+
+        console.log(userId);
+        console.log(newStatus);
+
+        $(selectElement).prop('disabled', true);
+
+        $.ajax({
+            url: '@Url.Action("UpdateUserStatus", "Home")',
+            type: 'POST',
+            data: { id: userId, status: newStatus },
+            success: function (response) {
+
+                Swal.fire({
+                    toast: true,
+                    icon: "success",
+                    title: "Status Updated Successfully!",
+                    position: "top-end",
+                    showConfirmButton: false,
+                    timer: 2500,
+                    timerProgressBar: true,
+                    background: 'white',
+                    color: '#155724',
+                    width: '350px',
+                    didOpen: (toast) => {
+                        toast.addEventListener('mouseenter', Swal.stopTimer)
+                        toast.addEventListener('mouseleave', Swal.resumeTimer)
+                    }
+                });
+            },
+            error: function () {
+                alert('Error occurred during update.');
+            },
+            complete: function () {
+                $(selectElement).prop('disabled', false);
+            }
+        });
+    }
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        $("#InsertRegister").on('submit', function (e) {
+
+            e.preventDefault();
+
+            let formData = new FormData(this);
+
+            $.ajax({
+                url: "/Home/Ragistration",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    if (response.success) {
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: "Registration successful!",
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: "error",
+                            title: "Oops...",
+                            text: "Registration failed!"
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({
+                        icon: "error",
+                        title: "Server Error",
+                        text: "Something went wrong!"
+                    });
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $(".softDeleteBtn").on("click", function () {
+
+            var dataId = $(this).data("id");
+
+            $.ajax({
+                url: '/Home/soft_DeleteEmp',
+                method: 'POST',
+                data: { Id: dataId },
+                success: function (response) {
+                    console.log("Response: ", response);
+                    if (response.success) {
+                        alert("Delete success");
+                    }
+                    else {
+                        alert("Delete failed");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error Details:", status, error, xhr.responseText);
+                    alert("Invalid request or server error");
+                }
+            });
+        });
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+        $(".UpdateEmpBtn").on("click", function () {
+            var dataId = $(this).data("id");
+
+            alert("my id :" + dataId);
+        })
+    })
+</script>

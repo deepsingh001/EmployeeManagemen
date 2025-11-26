@@ -1,0 +1,141 @@
+﻿@{
+    ViewBag.Title = "Developer Dashboard";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #f5f7fa;
+    }
+
+    .card {
+        border: none;
+        border-radius: 10px;
+    }
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .metric-value {
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .card-title {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #6c757d;
+    }
+
+    .status-pill {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #fff;
+    }
+
+    .status-success {
+        background-color: #28a745;
+    }
+
+    .status-failed {
+        background-color: #dc3545;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="dashboard-header">
+        <h2 class="fw-bold">👨‍💻 Developer Dashboard</h2>
+        <p class="text-muted">Overview of your current development activities and system status.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <div class="card-title">Active Projects</div>
+                <div class="metric-value">5</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <div class="card-title">Commits (Today)</div>
+                <div class="metric-value">23</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <div class="card-title">API Requests</div>
+                <div class="metric-value">8,934</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm">
+                <div class="card-title">Errors Logged</div>
+                <div class="metric-value text-danger">12</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Recent Builds</h5>
+            <table class="table table-hover mt-3">
+                <thead>
+                    <tr>
+                        <th>Build ID</th>
+                        <th>Project</th>
+                        <th>Status</th>
+                        <th>Triggered By</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#1023</td>
+                        <td>API Gateway</td>
+                        <td><span class="status-pill status-success">Success</span></td>
+                        <td>dev_user</td>
+                        <td>Today, 10:32 AM</td>
+                    </tr>
+                    <tr>
+                        <td>#1022</td>
+                        <td>Inventory System</td>
+                        <td><span class="status-pill status-failed">Failed</span></td>
+                        <td>ci_pipeline</td>
+                        <td>Today, 09:45 AM</td>
+                    </tr>
+                    <tr>
+                        <td>#1021</td>
+                        <td>Admin Panel</td>
+                        <td><span class="status-pill status-pending">Pending</span></td>
+                        <td>qa_user</td>
+                        <td>Today, 08:10 AM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Error Logs (Today)</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">[10:01 AM] NullReferenceException at Line 54 - `UserService.cs`</li>
+                <li class="list-group-item">[09:42 AM] TimeoutException in `DataAccess.cs`</li>
+                <li class="list-group-item">[08:55 AM] UnauthorizedAccessException on `/api/user/me`</li>
+            </ul>
+        </div>
+    </div>
+</div>

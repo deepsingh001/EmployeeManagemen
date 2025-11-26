@@ -1,0 +1,283 @@
+﻿<!--@{
+    ViewBag.Title = "Login";
+    Layout = null; // Remove if you want to use shared layout
+}
+
+
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f0f0;
+    }
+
+    .login-container {
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        display: flex;
+        width: 800px;
+        height: 450px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: white;
+    }
+
+    .login-form {
+        flex: 1;
+        padding: 40px 50px;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+        .login-form h2 {
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+    .form-control {
+        border-radius: 6px;
+        padding: 12px 15px;
+        font-size: 16px;
+        margin-bottom: 20px;
+        border: 1.5px solid #ccc;
+        transition: border-color 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #2ecc71;
+            outline: none;
+            box-shadow: 0 0 5px #2ecc71;
+        }
+
+    .btn-login {
+        background-color: #2ecc71;
+        border: none;
+        color: white;
+        font-weight: 600;
+        padding: 10px;
+        border-radius: 6px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+        .btn-login:hover {
+            background-color: #27ae60;
+        }
+
+    .social-login {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+    }
+
+        .social-icons i {
+            font-size: 24px;
+            margin: 0 8px;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s;
+        }
+
+            .social-icons i:hover {
+                color: #2ecc71;
+            }
+
+    .login-info {
+        flex: 1;
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        color: white;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        text-align: center;
+    }
+
+        .login-info h3 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .login-info p {
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+    .signup-btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background: rgba(255 255 255 / 0.25);
+        border-radius: 30px;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+
+        .signup-btn:hover {
+            background: rgba(255 255 255 / 0.45);
+            text-decoration: none;
+            color: white;
+        }
+
+    .login-info {
+        border-radius: 0 0 12px 12px;
+        padding: 30px 20px;
+    }
+    .password-container {
+        position: relative;
+        width: 100%;
+    }
+
+        .password-container input {
+            width: 100%;
+            padding-right: 40px; /* Make space for the icon */
+        }
+
+    .toggle-password {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+</style>
+
+<!-- Font Awesome for social icons -->
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+<div class="login-container">
+    <div class="login-card">
+
+        <!-- Left side: Login Form -->
+        <div class="login-form">
+            <h2>Signin</h2>
+            <form id="Loginform" method="POST">
+                <input type="text" name="Name" placeholder="Username" class="form-control" required />
+                @*<input type="password" name="Password" placeholder="Password" class="form-control" required />*@
+                <div class="password-container">
+                    <input type="password" id="password" name="Password" placeholder="Password" class="form-control" required />
+                    <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                </div>
+
+                <button type="submit" class="btn-login">Signin</button>
+            </form>
+
+
+            <div class="social-login">
+                or signin with
+                <div class="social-icons">
+                    <i class="fab fa-facebook-square" title="Facebook"></i>
+                    <i class="fab fa-google" title="Google"></i>
+                    <i class="fab fa-linkedin" title="LinkedIn"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right side: Welcome message -->
+        <div class="login-info">
+            <h3>Welcome back!</h3>
+            <p>Welcome back! We are so happy to have you here. It's great to see you again. We hope you had a safe and enjoyable time away.</p>
+            <a href="/Home/Ragistration" class="signup-btn">No account yet? Signup.</a>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- jQuery (core) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap JS Bundle (includes Popper.js) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $(document).ready(function () {
+        $("#Loginform").on("submit", function (e) {
+            e.preventDefault(); // ✅ fix typo (was lowercase)
+
+            let formData = new FormData(this);
+
+            $.ajax({
+                url: "/Home/Login",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    if (response.success) {
+
+                        Swal.fire({
+                            toast: true,
+                            icon: 'success',
+                            title: `Welcome, ${response.name}!`,
+                            position: 'top-end',
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+                        setTimeout(function () {
+                            if (response.role.toLowerCase() === "admin") {
+                                window.location.href = "/Admin/AdminDashboard";
+                            } else if (response.role.toLowerCase() === "developer") {
+                                window.location.href = "/Developer/DeveloperDashboard";
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Invalid Role',
+                                    text: 'No dashboard assigned to your role.'
+                                });
+                            }
+                        }, 1000);                      
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Login Failed',
+                            text: response.message || 'Incorrect username or password.'
+                        });
+                    }
+                },
+                error: function () {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Server Error',
+                        text: 'Something went wrong!'
+                    });
+                }
+            });
+        });
+    });
+</script>
+
+
+<script>
+    function togglePassword() {
+        const passwordField = document.getElementById("password");
+        const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+        passwordField.setAttribute("type", type);
+    }
+</script>
